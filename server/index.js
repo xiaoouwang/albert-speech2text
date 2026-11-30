@@ -51,7 +51,7 @@ function createClient(apiKey) {
 }
 
 app.get("/api/health", (_req, res) => {
-  // Never advertise whether a server key is configured (matches Worker behavior).
+  // Never advertise whether a server key is configured.
   res.json({
     ok: true,
     hasServerKey: false,
