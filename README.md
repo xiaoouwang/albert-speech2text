@@ -18,7 +18,7 @@ Interface web pour [Albert API — Transcription audio](https://guides.ia.numeri
 ## En ligne
 
 - [GitHub Pages](https://xiaoouwang.github.io/albert-speech2text/)
-- [Huma-Num GitLab Pages](https://albert-speech2text-a0896c.gitpages.huma-num.fr/)
+- [Huma-Num GitLab Pages](https://mshs-sud-est.gitpages.huma-num.fr/albert-speech2text/)
 - Dépôt GitLab : [mshs-sud-est/albert-speech2text](https://gitlab.huma-num.fr/mshs-sud-est/albert-speech2text)
 
 Les deux sites statiques appellent la même API hébergée sur une VM EOSC EU Node (`VITE_API_BASE` dans `.env.production`).
@@ -52,7 +52,7 @@ La clé peut aussi être collée dans l’interface (stockée dans `localStorage
 ## Déploiement
 
 - **GitHub Pages** : push sur `main` → workflow `.github/workflows/deploy-pages.yml` (`base: /albert-speech2text/`).
-- **GitLab Pages (Huma-Num)** : push sur `main` → `.gitlab-ci.yml` avec `VITE_BASE=/` (domaine unique).
+- **GitLab Pages (Huma-Num)** : push sur `main` → `.gitlab-ci.yml` avec `VITE_BASE=/albert-speech2text/`.
 
 ```bash
 git push origin main

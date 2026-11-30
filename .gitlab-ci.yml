@@ -1,11 +1,11 @@
-# GitLab Pages unique domain (root base):
-# https://albert-speech2text-a0896c.gitpages.huma-num.fr/
+# Project Pages path:
+# https://mshs-sud-est.gitpages.huma-num.fr/albert-speech2text/
 pages:
   image: node:22
   stage: deploy
   variables:
-    VITE_BASE: "/"
-    VITE_SITE_URL: "https://albert-speech2text-a0896c.gitpages.huma-num.fr"
+    VITE_BASE: "/albert-speech2text/"
+    VITE_SITE_URL: "https://mshs-sud-est.gitpages.huma-num.fr/albert-speech2text"
   cache:
     key: ${CI_COMMIT_REF_SLUG}
     paths:
