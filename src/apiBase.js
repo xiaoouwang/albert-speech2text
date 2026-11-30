@@ -1,4 +1,4 @@
-/** Empty in local Vite (proxied). Production: Cloudflare Worker URL. */
+/** Empty in local Vite (proxied). Production: EOSC API base (VITE_API_BASE). */
 export const API_BASE = (import.meta.env.VITE_API_BASE || "").replace(/\/+$/, "");
 
 export function apiUrl(path) {

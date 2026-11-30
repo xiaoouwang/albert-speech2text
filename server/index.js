@@ -51,10 +51,12 @@ function createClient(apiKey) {
 }
 
 app.get("/api/health", (_req, res) => {
+  // Never advertise whether a server key is configured (matches Worker behavior).
   res.json({
     ok: true,
-    hasServerKey: Boolean(process.env.ALBERT_API_KEY),
+    hasServerKey: false,
     baseUrl: ALBERT_BASE_URL,
+    backend: "eosc-vm",
   });
 });
 
@@ -178,6 +180,7 @@ if (isProd) {
   });
 }
 
-app.listen(PORT, () => {
-  console.log(`Albert Speech-to-text server listening on http://localhost:${PORT}`);
+const HOST = process.env.HOST || (isProd ? "127.0.0.1" : "0.0.0.0");
+app.listen(PORT, HOST, () => {
+  console.log(`Albert Speech-to-text server listening on http://${HOST}:${PORT}`);
 });

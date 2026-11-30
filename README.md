@@ -15,14 +15,14 @@ Interface web pour [Albert API — Transcription audio](https://guides.ia.numeri
 - Copie / téléchargement du résultat
 - Affichage des segments (horodatage / speakers) pour les formats détaillés
 - Proxy local Express : la clé API reste sur votre machine
-- Déploiement : GitHub Pages, GitLab Pages (Huma-Num) + Cloudflare Worker (`albert-speech2text`)
+- Déploiement : GitHub Pages, GitLab Pages (Huma-Num) + API sur VM EOSC (Caddy HTTPS)
 
 ## En ligne
 
 - Site (GitHub) : [https://xiaoouwang.github.io/albert-speech2text/](https://xiaoouwang.github.io/albert-speech2text/)
 - Site (Huma-Num GitLab Pages) : [https://albert-speech2text-a0896c.gitpages.huma-num.fr/](https://albert-speech2text-a0896c.gitpages.huma-num.fr/)
 - Dépôt GitLab : [https://gitlab.huma-num.fr/mshs-sud-est/albert-speech2text](https://gitlab.huma-num.fr/mshs-sud-est/albert-speech2text)
-- API Worker : [https://albert-speech2text.singerxo.workers.dev](https://albert-speech2text.singerxo.workers.dev)
+- API : [https://albert-api.89.47.191.203.sslip.io](https://albert-api.89.47.191.203.sslip.io)
 
 ## Démarrage
 
@@ -46,15 +46,10 @@ npm start
 
 L’app est servie sur [http://localhost:3001](http://localhost:3001).
 
-## Déploiement GitHub Pages + Worker
+## Déploiement GitHub Pages + API EOSC
 
 Le frontend est buildé avec `base: /albert-speech2text/` et `VITE_API_BASE` (voir `.env.production`).  
-Le Worker Cloudflare proxy `/api/*` ; la clé est un secret Wrangler (`ALBERT_API_KEY`).
-
-```bash
-wrangler deploy
-printf '%s' "$ALBERT_API_KEY" | wrangler secret put ALBERT_API_KEY
-```
+L’API tourne sur la VM EOSC : Express (`albert-api`) derrière Caddy (HTTPS Let’s Encrypt via sslip.io).
 
 Push sur `main` déclenche le workflow Pages.
 
@@ -63,7 +58,7 @@ Push sur `main` déclenche le workflow Pages.
 Le fichier `.gitlab-ci.yml` construit le site avec `VITE_BASE=/` (domaine unique GitLab Pages)  
 et publie l’artefact `public/`.  
 URL : `https://albert-speech2text-a0896c.gitpages.huma-num.fr/`  
-L’API reste le Worker Cloudflare (`VITE_API_BASE`).
+L’API est `VITE_API_BASE` (VM EOSC).
 
 ```bash
 git remote add gitlab git@gitlab.huma-num.fr:mshs-sud-est/albert-speech2text.git
@@ -74,8 +69,8 @@ git push -u gitlab main
 
 | Route | Description |
 | --- | --- |
-| `GET /api/health` | Santé + présence d’une clé serveur |
+| `GET /api/health` | Santé (+ `backend: "eosc-vm"` en production) |
 | `GET /api/models` | Liste des modèles (filtrés ASR si possible) |
 | `POST /api/transcribe` | Proxy vers `POST /v1/audio/transcriptions` |
 
-Header optionnel : `X-Albert-Api-Key` (sinon `ALBERT_API_KEY` du serveur / Worker).
+Header optionnel : `X-Albert-Api-Key` (sinon `ALBERT_API_KEY` du serveur).
