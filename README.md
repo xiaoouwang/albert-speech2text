@@ -2,6 +2,8 @@
 
 Interface web pour [Albert API — Transcription audio](https://guides.ia.numerique.gouv.fr/albert-api/guides/audio-transcription).
 
+Architecture détaillée et stack technique : [ARCHITECTURE.md](./ARCHITECTURE.md).
+
 ## Fonctionnalités
 
 - Glisser-déposer de fichiers **MP3** / **WAV**
