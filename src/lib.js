@@ -1,18 +1,141 @@
+/** Whisper / Albert language codes (ISO-style), plus Auto. */
+const WHISPER_LANGUAGES = [
+  { value: "af", label: "Afrikaans", names: ["afrikaans"] },
+  { value: "am", label: "Amharique", names: ["amharic", "amharique"] },
+  { value: "ar", label: "Arabe", names: ["arabic", "arabe", "العربية"] },
+  { value: "as", label: "Assamais", names: ["assamese", "assamais"] },
+  { value: "az", label: "Azéri", names: ["azerbaijani", "azéri", "azeri"] },
+  { value: "ba", label: "Bachkir", names: ["bashkir", "bachkir"] },
+  { value: "be", label: "Biélorusse", names: ["belarusian", "biélorusse"] },
+  { value: "bg", label: "Bulgare", names: ["bulgarian", "bulgare"] },
+  { value: "bn", label: "Bengali", names: ["bengali"] },
+  { value: "bo", label: "Tibétain", names: ["tibetan", "tibétain"] },
+  { value: "br", label: "Breton", names: ["breton"] },
+  { value: "bs", label: "Bosniaque", names: ["bosnian", "bosniaque"] },
+  { value: "ca", label: "Catalan", names: ["catalan", "català", "valencian", "valencien"] },
+  { value: "cs", label: "Tchèque", names: ["czech", "tchèque"] },
+  { value: "cy", label: "Gallois", names: ["welsh", "gallois"] },
+  { value: "da", label: "Danois", names: ["danish", "danois"] },
+  { value: "de", label: "Allemand", names: ["german", "deutsch", "allemand"] },
+  { value: "el", label: "Grec", names: ["greek", "grec"] },
+  { value: "en", label: "Anglais", names: ["english", "anglais"] },
+  { value: "es", label: "Espagnol", names: ["spanish", "español", "castilian", "espagnol"] },
+  { value: "et", label: "Estonien", names: ["estonian", "estonien"] },
+  { value: "eu", label: "Basque", names: ["basque", "euskara"] },
+  { value: "fa", label: "Persan", names: ["persian", "farsi", "persan"] },
+  { value: "fi", label: "Finnois", names: ["finnish", "finnois"] },
+  { value: "fo", label: "Féroïen", names: ["faroese", "féroïen"] },
+  { value: "fr", label: "Français", names: ["french", "français"] },
+  { value: "gl", label: "Galicien", names: ["galician", "galicien"] },
+  { value: "gu", label: "Gujarati", names: ["gujarati"] },
+  { value: "ha", label: "Haoussa", names: ["hausa", "haoussa"] },
+  { value: "haw", label: "Hawaïen", names: ["hawaiian", "hawaïen"] },
+  { value: "he", label: "Hébreu", names: ["hebrew", "hébreu"] },
+  { value: "hi", label: "Hindi", names: ["hindi"] },
+  { value: "hr", label: "Croate", names: ["croatian", "croate"] },
+  { value: "ht", label: "Créole haïtien", names: ["haitian", "haitian creole", "créole haïtien"] },
+  { value: "hu", label: "Hongrois", names: ["hungarian", "hongrois"] },
+  { value: "hy", label: "Arménien", names: ["armenian", "arménien"] },
+  { value: "id", label: "Indonésien", names: ["indonesian", "indonésien"] },
+  { value: "is", label: "Islandais", names: ["icelandic", "islandais"] },
+  { value: "it", label: "Italien", names: ["italian", "italiano", "italien"] },
+  { value: "ja", label: "Japonais", names: ["japanese", "japonais", "日本語"] },
+  { value: "jw", label: "Javanais", names: ["javanese", "javanais", "jv"] },
+  { value: "ka", label: "Géorgien", names: ["georgian", "géorgien"] },
+  { value: "kk", label: "Kazakh", names: ["kazakh"] },
+  { value: "km", label: "Khmer", names: ["khmer"] },
+  { value: "kn", label: "Kannada", names: ["kannada"] },
+  { value: "ko", label: "Coréen", names: ["korean", "coréen"] },
+  { value: "la", label: "Latin", names: ["latin"] },
+  { value: "lb", label: "Luxembourgeois", names: ["luxembourgish", "luxembourgeois"] },
+  { value: "ln", label: "Lingala", names: ["lingala"] },
+  { value: "lo", label: "Lao", names: ["lao"] },
+  { value: "lt", label: "Lituanien", names: ["lithuanian", "lituanien"] },
+  { value: "lv", label: "Letton", names: ["latvian", "letton"] },
+  { value: "mg", label: "Malgache", names: ["malagasy", "malgache"] },
+  { value: "mi", label: "Maori", names: ["maori"] },
+  { value: "mk", label: "Macédonien", names: ["macedonian", "macédonien"] },
+  { value: "ml", label: "Malayalam", names: ["malayalam"] },
+  { value: "mn", label: "Mongol", names: ["mongolian", "mongol"] },
+  { value: "mr", label: "Marathi", names: ["marathi"] },
+  { value: "ms", label: "Malais", names: ["malay", "malais"] },
+  { value: "mt", label: "Maltais", names: ["maltese", "maltais"] },
+  { value: "my", label: "Birman", names: ["myanmar", "burmese", "birman"] },
+  { value: "ne", label: "Népalais", names: ["nepali", "népalais"] },
+  { value: "nl", label: "Néerlandais", names: ["dutch", "nederlands", "flemish", "néerlandais"] },
+  { value: "nn", label: "Nynorsk", names: ["nynorsk", "norwegian nynorsk"] },
+  { value: "no", label: "Norvégien", names: ["norwegian", "norvégien"] },
+  {
+    value: "oc",
+    label: "Occitan",
+    names: ["occitan", "provençal", "provencal", "lengadocian", "languedocien"],
+  },
+  { value: "pa", label: "Pendjabi", names: ["punjabi", "panjabi", "pendjabi"] },
+  { value: "pl", label: "Polonais", names: ["polish", "polski", "polonais"] },
+  { value: "ps", label: "Pachto", names: ["pashto", "pushto", "pachto"] },
+  { value: "pt", label: "Portugais", names: ["portuguese", "português", "portugais"] },
+  { value: "ro", label: "Roumain", names: ["romanian", "moldavian", "moldovan", "roumain"] },
+  { value: "ru", label: "Russe", names: ["russian", "russe", "русский"] },
+  { value: "sa", label: "Sanskrit", names: ["sanskrit"] },
+  { value: "sd", label: "Sindhi", names: ["sindhi"] },
+  { value: "si", label: "Cingalais", names: ["sinhala", "sinhalese", "cingalais"] },
+  { value: "sk", label: "Slovaque", names: ["slovak", "slovaque"] },
+  { value: "sl", label: "Slovène", names: ["slovenian", "slovène"] },
+  { value: "sn", label: "Shona", names: ["shona"] },
+  { value: "so", label: "Somali", names: ["somali"] },
+  { value: "sq", label: "Albanais", names: ["albanian", "albanais"] },
+  { value: "sr", label: "Serbe", names: ["serbian", "serbe"] },
+  { value: "su", label: "Soundanais", names: ["sundanese", "soundanais"] },
+  { value: "sv", label: "Suédois", names: ["swedish", "suédois"] },
+  { value: "sw", label: "Swahili", names: ["swahili"] },
+  { value: "ta", label: "Tamoul", names: ["tamil", "tamoul"] },
+  { value: "te", label: "Télougou", names: ["telugu", "télougou"] },
+  { value: "tg", label: "Tadjik", names: ["tajik", "tadjik"] },
+  { value: "th", label: "Thaï", names: ["thai", "thaï"] },
+  { value: "tk", label: "Turkmène", names: ["turkmen", "turkmène"] },
+  { value: "tl", label: "Tagalog", names: ["tagalog", "filipino"] },
+  { value: "tr", label: "Turc", names: ["turkish", "turc"] },
+  { value: "tt", label: "Tatar", names: ["tatar"] },
+  { value: "uk", label: "Ukrainien", names: ["ukrainian", "ukrainien"] },
+  { value: "ur", label: "Ourdou", names: ["urdu", "ourdou"] },
+  { value: "uz", label: "Ouzbek", names: ["uzbek", "ouzbek"] },
+  { value: "vi", label: "Vietnamien", names: ["vietnamese", "vietnamien"] },
+  { value: "yi", label: "Yiddish", names: ["yiddish"] },
+  { value: "yo", label: "Yoruba", names: ["yoruba"] },
+  { value: "zh", label: "Chinois", names: ["chinese", "mandarin", "chinois", "中文"] },
+  { value: "yue", label: "Cantonais", names: ["cantonese", "cantonais"] },
+].sort((a, b) => a.label.localeCompare(b.label, "fr"));
+
 const LANGUAGES = [
-  { value: "", label: "Auto-détection" },
-  { value: "fr", label: "Français" },
-  { value: "en", label: "English" },
-  { value: "it", label: "Italiano" },
-  { value: "es", label: "Español" },
-  { value: "de", label: "Deutsch" },
-  { value: "pt", label: "Português" },
-  { value: "ar", label: "العربية" },
-  { value: "zh", label: "中文" },
-  { value: "ja", label: "日本語" },
-  { value: "nl", label: "Nederlands" },
-  { value: "pl", label: "Polski" },
-  { value: "ru", label: "Русский" },
+  { value: "", label: "Auto-détection", names: ["auto", "automatic", "détection"] },
+  ...WHISPER_LANGUAGES,
 ];
+
+function languageSearchText(lang) {
+  return [lang.label, lang.value, ...(lang.names || [])]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+}
+
+function filterLanguages(query, languages = LANGUAGES) {
+  const q = String(query || "")
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "");
+  if (!q) return languages;
+  return languages.filter((lang) => {
+    const hay = languageSearchText(lang)
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "");
+    return hay.includes(q);
+  });
+}
+
+function findLanguage(value, languages = LANGUAGES) {
+  return languages.find((lang) => lang.value === value) || null;
+}
 
 const RESPONSE_FORMATS = [
   {
@@ -220,6 +343,9 @@ function resultToDownloadable(result) {
 
 export {
   LANGUAGES,
+  WHISPER_LANGUAGES,
+  filterLanguages,
+  findLanguage,
   RESPONSE_FORMATS,
   TIMED_API_FORMATS,
   apiFormatForRequest,

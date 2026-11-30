@@ -317,6 +317,62 @@ a {
   box-shadow: 0 0 0 3px #0891b222;
 }
 
+.lang-picker {
+  position: relative;
+}
+
+.lang-picker__list {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 240px;
+  overflow: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffef9;
+  box-shadow: 0 12px 28px rgba(11, 28, 44, 0.14);
+}
+
+.lang-picker__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+.lang-picker__option--active,
+.lang-picker__option:hover {
+  background: #e8f4f8;
+}
+
+.lang-picker__option--chosen {
+  font-weight: 650;
+}
+
+.lang-picker__code {
+  flex: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.lang-picker__empty {
+  padding: 10px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
 .shell {
   display: grid;
   gap: 14px;

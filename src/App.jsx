@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import TranscriptEditor from "./TranscriptEditor";
 import ImportProjectModal from "./ImportProjectModal";
+import LanguagePicker from "./LanguagePicker";
 import {
   collectAudioFiles,
   createJob,
@@ -13,7 +14,6 @@ import { ensureUnderLimit } from "./compressAudio";
 import {
   API_KEY_STORAGE,
   DEFAULT_MODEL,
-  LANGUAGES,
   RESPONSE_FORMATS,
   apiFormatForRequest,
   blobToWavFile,
@@ -1102,17 +1102,15 @@ export default function App() {
               </div>
               <div className="field">
                 <label htmlFor="language">Langue</label>
-                <select
+                <LanguagePicker
                   id="language"
                   value={language}
-                  onChange={(e) => setLanguage(e.target.value)}
-                >
-                  {LANGUAGES.map((lang) => (
-                    <option key={lang.value || "auto"} value={lang.value}>
-                      {lang.label}
-                    </option>
-                  ))}
-                </select>
+                  onChange={setLanguage}
+                />
+                <p className="field__hint">
+                  Tapez pour filtrer (ex. « occitan ») — Auto-détection reste
+                  disponible.
+                </p>
               </div>
             </div>
 
